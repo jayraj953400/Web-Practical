@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Information Card</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="card">
+        <img src="photo.jpg" alt="Student Photo">
+
+        <h2>Aaditya Kumar</h2>
+
+        <p>Course: B.Tech</p>
+        <p>Branch: CSE AIML</p>
+        <p>Semester: 1st</p>
+        <p>University: Rungta University</p>
+    </div>
+
+</body>
+</html>
+
+
+
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #e8f0fe;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.card {
+    background-color: white;
+    width: 300px;
+    padding: 25px;
+    margin: 20px;
+    border: 2px solid #2563eb;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 10px gray;
+    transition: 0.3s;
+}
+
+.card img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 3px solid #2563eb;
+    object-fit: cover;
+}
+
+.card h2 {
+    color: #2563eb;
+}
+
+.card p {
+    color: #333;
+    font-size: 16px;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px gray;
+}
+
+@media screen and (max-width: 480px) {
+    .card {
+        width: 80%;
+        padding: 15px;
+    }
+
+    .card img {
+        width: 90px;
+        height: 90px;
+    }
+}
