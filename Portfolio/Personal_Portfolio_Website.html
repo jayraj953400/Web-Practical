@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jayraj - Portfolio</title>
+
+  <style>
+    :root {
+      --bg: #0b1220;
+      --card: #131d33;
+      --text: #e6ebf5;
+      --muted: #94a3bd;
+      --line: #223152;
+      --accent: #38bdf8;
+      --accent2: #6366f1;
+    }
+    body.light {
+      --bg: #f3f6fb;
+      --card: #ffffff;
+      --text: #1b2437;
+      --muted: #5d6b85;
+      --line: #dbe3f0;
+      --accent: #2563eb;
+      --accent2: #7c3aed;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      transition: background 0.3s, color 0.3s;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Menu */
+    .menu {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 28px;
+      background: var(--card);
+      border-bottom: 1px solid var(--line);
+    }
+    .logo { font-size: 22px; font-weight: 700; color: var(--accent); }
+    .menu nav a { margin: 0 10px; color: var(--text); font-weight: 500; }
+    .menu nav a:hover { color: var(--accent); text-decoration: none; }
+    #themeBtn {
+      padding: 6px 14px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 40px;
+      padding: 80px 20px;
+      text-align: left;
+      background: radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.25), transparent 50%),
+                  radial-gradient(circle at 80% 70%, rgba(56, 189, 248, 0.2), transparent 50%);
+    }
+    .photo {
+      width: 190px;
+      height: 190px;
+      padding: 5px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+    }
+    .photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 50%;
+    border: 4px solid var(--bg);
+    background: var(--card);
+
+    }
+    .hero small { color: var(--accent); font-weight: 600; letter-spacing: 1px; }
+    .hero h1 { margin: 0; font-size: 50px; line-height: 1.2; }
+    .hero h2 { margin: 4px 0 18px; font-size: 22px; font-weight: 500; color: var(--muted); }
+    .hero h2 b { color: var(--text); }
+
+    .btn {
+      display: inline-block;
+      margin: 4px 6px 4px 0;
+      padding: 10px 22px;
+      border-radius: 8px;
+      border: 2px solid var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .btn:hover { text-decoration: none; opacity: 0.9; }
+    .btn.outline { background: transparent; color: var(--accent); }
+
+    /* Sections */
+    section { max-width: 860px; margin: 0 auto; padding: 50px 20px 10px; }
+    .title { text-align: center; font-size: 30px; margin: 0 0 28px; }
+    .title::after {
+      content: "";
+      display: block;
+      width: 60px;
+      height: 4px;
+      margin: 8px auto 0;
+      border-radius: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+    .box {
+      padding: 24px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+    .box p { margin: 0; color: var(--muted); }
+
+    /* Education */
+    .edu { border-left: 3px solid var(--accent); padding-left: 18px; margin-bottom: 18px; }
+    .edu:last-child { margin-bottom: 0; }
+    .edu b { display: block; }
+    .edu span { color: var(--muted); font-size: 14px; }
+
+    /* Skills */
+    .skill { margin-bottom: 16px; }
+    .skill:last-child { margin-bottom: 0; }
+    .skill .top { display: flex; justify-content: space-between; font-weight: 600; }
+    .bar { height: 10px; margin-top: 5px; background: var(--line); border-radius: 10px; }
+    .bar div {
+      height: 100%;
+      border-radius: 10px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+
+    /* Projects */
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
+    .card {
+      padding: 20px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      color: var(--text);
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .card:hover { transform: translateY(-6px); border-color: var(--accent); text-decoration: none; }
+    .card b { display: block; color: var(--accent); font-size: 18px; }
+    .card span { color: var(--muted); font-size: 14px; }
+    .note { text-align: center; margin-top: 18px; color: var(--muted); }
+
+    /* Contact */
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .contact-grid p { margin: 0 0 10px; }
+    input, textarea {
+      display: block;
+      width: 100%;
+      margin-bottom: 12px;
+      padding: 11px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+    }
+    input:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    form button {
+      padding: 11px 26px;
+      border: none;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    #formMsg { min-height: 24px; margin: 10px 0 0; font-weight: 600; }
+
+    footer {
+      margin-top: 50px;
+      padding: 26px 10px;
+      text-align: center;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+    }
+
+    @media (max-width: 640px) {
+      .hero { text-align: center; padding: 50px 20px; }
+      .hero h1 { font-size: 38px; }
+      .menu { justify-content: center; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="menu">
+    <span class="logo">Jayraj.</span>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button id="themeBtn">Light Mode</button>
+  </div>
+
+  <div class="hero">
+    <div class="photo"><img src="Jayraj.png.png" alt="Photo of Jayraj"></div>
+    <div>
+      <small>HELLO, I AM</small>
+      <h1>Jayraj</h1>
+      <h2>I am a <b id="typed"></b></h2>
+      <a class="btn" href="https://github.com/jayraj953400" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/feed/foryou/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn outline" href="#contact">Contact Me</a>
+    </div>
+  </div>
+
+  <section id="about">
+    <h2 class="title">About Me</h2>
+    <div class="box">
+    <p>I am a student learning web development and programming. I like to make simple and clean websites using HTML, CSS and JavaScript, and I also write programs in Python. I have completed practical projects on forms, CSS layouts, JavaScript and GitHub hosting.</p>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2 class="title">Education</h2>
+    <div class="box">
+      <div class="edu"><b>B.TECH</b><span>RUNGTA UNNIVERSITY | 2026 - Present</span></div>
+      <div class="edu"><b>Class 12th</b><span>+2 U.H.S Navingar | 2026</span></div>
+      <div class="edu"><b>Class 10th</b><span>U.H.S Navinagar| 2024</span></div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2 class="title">Skills</h2>
+    <div class="box">
+            <div class="skill"><div class="top"><span>Python, Pandas, Numpy</span><span>90%</span></div><div class="bar"><div style="width: 75%"></div></div></div>
+      <div class="skill"><div class="top"><span>HTML</span><span>90%</span></div><div class="bar"><div style="width: 90%"></div></div></div>
+      <div class="skill"><div class="top"><span>CSS</span><span>80%</span></div><div class="bar"><div style="width: 80%"></div></div></div>
+      <div class="skill"><div class="top"><span>JavaScript</span><span>70%</span></div><div class="bar"><div style="width: 70%"></div></div></div>
+      <div class="skill"><div class="top"><span>Git and GitHub</span><span>60%</span></div><div class="bar"><div style="width: 75%"></div></div></div>
+    </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2 class="title">Projects</h2>
+    <div class="cards">
+      <a class="card" href="https://github.com/jayraj953400"><b>online-food-ordering-system</b><span>Console-based Python App</span></a>
+      <a class="card" href="https://github.com/jayraj953400/file-upload"><b>Restaurant-Billing-System</b><span>Console-based Python App</span></a>
+      <a class="card" href="practical1_profile.html"><b>Profile Page</b><span>Basic HTML page</span></a>
+      <a class="card" href="practical2_registration.html"><b>Registration Form</b><span>HTML5 form with validation</span></a>
+      <a class="card" href="practical3_student_card.html"><b>Student Card</b><span>Responsive CSS card</span></a>
+      <a class="card" href="practical4_calculator.html"><b>Calculator</b><span>JavaScript app</span></a>
+    </div>
+    <p class="note">All code is on my <a href="https://github.com/jayraj953400" target="_blank" rel="noopener">GitHub repository</a>.</p>
+  </section>
+
+  <section id="contact">
+    <h2 class="title">Contact</h2>
+    <div class="box contact-grid">
+      <div>
+        <p>Email: <a href="https://mail.google.com/mail/?view=cm&to=ksahil443353@gmail.com" target="_blank" rel="noopener">Email me</a></p>
+        <p>GitHub: <a href="https://github.com/jayraj953400="_blank" rel="noopener">github.com/Sahil-repo</a></p>
+        <p>LinkedIn: <a href="https://www.linkedin.com/feed/foryou/" target="_blank" rel="noopener">linkedin.com/in/your-linkedin-id</a></p>
+      </div>
+      <div>
+        <form id="contactForm">
+          <input type="text" id="name" placeholder="Your name">
+          <input type="email" id="email" placeholder="Your email">
+          <textarea id="message" rows="4" placeholder="Your message"></textarea>
+          <button type="submit">Send Message</button>
+        </form>
+        <p id="formMsg"></p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>
+      <a href="https://github.com/jayraj953400" target="_blank" rel="noopener">GitHub</a> |
+      <a href="https://www.linkedin.com/feed/foryou/" target="_blank" rel="noopener">LinkedIn</a>
+    </p>
+    <p>© 2026 Jayraj. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // 1. Dark / light mode
+    const themeBtn = document.getElementById("themeBtn");
+    themeBtn.addEventListener("click", function () {
+      document.body.classList.toggle("light");
+      themeBtn.textContent = document.body.classList.contains("light") ? "Dark Mode" : "Light Mode";
+    });
+
+    // 2. Typing text
+    const words = ["Web Developer", "Frontend Learner", "Problem Solver"];
+    const typed = document.getElementById("typed");
+    let w = 0, c = 0, deleting = false;
+
+    function type() {
+      const word = words[w];
+      typed.textContent = word.substring(0, c);
+
+      if (!deleting && c === word.length) {
+        deleting = true;
+        setTimeout(type, 1200);
+        return;
+      }
+      if (deleting && c === 0) {
+        deleting = false;
+        w = (w + 1) % words.length;
+      }
+      c = deleting ? c - 1 : c + 1;
+      setTimeout(type, deleting ? 50 : 100);
+    }
+    type();
+
+    // 3. Contact form check
+    const form = document.getElementById("contactForm");
+    const formMsg = document.getElementById("formMsg");
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      if (name === "" || email === "" || message === "") {
+        formMsg.textContent = "Please fill all the fields.";
+        formMsg.style.color = "#f87171";
+      } else {
+        formMsg.textContent = "Thank you, " + name + "! Your message is sent.";
+        formMsg.style.color = "#4ade80";
+        form.reset();
+      }
+    });
+  </script>
+
+</body>
+</html>
